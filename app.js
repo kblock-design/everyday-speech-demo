@@ -130,7 +130,7 @@ ${n.first ? `<h4>Where I'd start</h4><p>${n.first}</p>` : ''}
     return `<h1 tabindex="-1">Let's get ${esc(p.district)} ready for the first day</h1>
 <p class="lead">Setup takes about 15 minutes. You can stop and come back anytime.</p>
 <div class="facts"><div class="fact"><span>Licenses</span><b>${p.licenses}</b></div><div class="fact"><span>First day of school</span><b>${short(p.first)}</b></div></div>
-<h2>Have these handy</h2><ol class="handy"><li>Your staff list, from Clever, ClassLink or a spreadsheet</li><li>Which roles should get Everyday Speech</li><li>How your staff sign in: Google, Microsoft or Clever</li></ol>
+<h2>Have these ready</h2><ol class="handy"><li>Your staff list, from Clever, ClassLink or a spreadsheet</li><li>Which roles should get Everyday Speech</li><li>How your staff sign in: Google, Microsoft or Clever</li></ol>
 <div class="row"><button class="btn" data-a="next" data-k="next">${S.max > 0 ? 'Continue' : 'Start setup'}</button></div>`;
   }
 
