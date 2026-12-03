@@ -307,7 +307,7 @@ ${radios('When to send invites', 'when', [['date', `<b>Schedule for ${fmt(invite
     S.max = Math.max(S.max, S.step);
     for (let j = 0; j < S.step; j++) if (!done(j)) { S.step = j; break; }
     save(); rail(); notes(); tools();
-    $('intro').innerHTML = S.step === 0 && S.intro ? `<div class="demo intro"><span><b>Yellow is me, Karah, talking about the demo.</b> Everything else is what a district admin would see. Short on time? <button class="link" data-a="quick" data-k="quick">Skip to step 2</button>, where a messy staff list becomes a short fix list.</span><button class="link" data-a="intro" data-k="intro">Got it</button></div>` : '';
+    $('intro').innerHTML = S.step === 0 && S.intro ? `<div class="demo intro"><div><p><b>Yellow is me, Karah, talking about the demo.</b> Everything else is what a district admin would see.</p><p>Short on time? <button class="link" data-a="quick" data-k="quick">Skip to step 2</button>, where a messy staff list becomes a short fix list.</p></div><button class="x" data-a="intro" data-k="intro" aria-label="Dismiss this note"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>` : '';
     $('main').innerHTML = `<div class="card ${o.head ? 'fade' : ''}">${VIEWS[S.step]()}</div>`;
     document.title = (S.step === 4 && S.live ? 'You\'re ready' : STEPS[S.step]) + ' | District setup concept by Karah Block';
     if (o.head) { const h = $('main').querySelector('h1'); if (h) h.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); }

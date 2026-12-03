@@ -325,3 +325,12 @@ h2.h3{font-size:15px;margin:0}
  .content{display:flex;flex-direction:column;align-items:stretch}
  #intro{order:0}.notes{order:1}#main{order:2}.foot{order:3}
 }
+
+/* intro note: two tidy lines and a close button in the corner */
+#intro .demo.intro{display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 8px 10px 14px}
+#intro .demo.intro>div{display:grid;gap:2px;max-width:70ch}
+#intro .demo.intro p{font-size:13px;line-height:1.5}
+#intro .demo.intro .link{min-height:0;padding:0;flex:none}
+.x{flex:none;width:30px;height:30px;margin:-4px 0 0;border:0;border-radius:8px;background:none;color:var(--noteInk);cursor:pointer;display:grid;place-items:center;font-size:16px}
+.x:hover{background:rgba(90,71,0,.1)}
+@media (pointer:coarse){.x{width:44px;height:44px;margin:-8px -4px 0 0}}
