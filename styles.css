@@ -303,3 +303,7 @@ h2.h3{font-size:15px;margin:0}
 .gbody .frow:last-child{padding-bottom:8px}
 
 .notes h4{text-wrap:balance}
+
+/* collapsed notes bar shows the first line of the thinking, so it is seen without a tap */
+.notes .ntoggle{padding:8px 0}
+.notes .ntoggle .tease{display:block;font:400 13px/1.4 "Work Sans",sans-serif;color:var(--text);margin-top:1px;text-wrap:pretty}

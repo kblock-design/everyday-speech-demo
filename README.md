@@ -7,8 +7,8 @@ This is a portfolio piece. It is not affiliated with Everyday Speech and uses no
 ## What it does
 
 1. **Get started.** How long setup takes, your licenses and first day of school, and what to have handy.
-2. **Add your staff.** Upload a real CSV or Excel file, or run a sample Clever or ClassLink sync. The roster is checked in your browser and problems become a short fix list: likely duplicates, bad emails, job titles it can't place, missing roles, missing schools, and emails outside the district. Each one is fixed in place, with undo.
-3. **Hand out licenses.** By role, counted from the real roster. Going over the license count shows a warning and blocks the next step.
+2. **Add staff.** Upload a real CSV or Excel file, or run a sample Clever or ClassLink sync. The roster is checked in your browser and problems become a short fix list: likely duplicates, bad emails, job titles it can't place, missing roles, missing schools, and emails outside the district. Each one is fixed in place, with undo.
+3. **Assign licenses.** By role, counted from the real roster. Going over the license count shows a warning and blocks the next step.
 4. **Choose sign-in.** A simulated test with a pass and a failure path.
 5. **Send invites.** Schedule them or send today, see a readiness checklist and export the cleaned roster.
 

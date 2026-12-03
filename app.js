@@ -5,7 +5,7 @@
   const R = window.Roster, ROLES = R.ROLES;
   const KEY = 'es-district-setup-v1';
   const SHEETJS = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
-  const STEPS = ['Get started', 'Add your staff', 'Hand out licenses', 'Choose sign-in', 'Send invites'];
+  const STEPS = ['Get started', 'Add staff', 'Assign licenses', 'Choose sign-in', 'Send invites'];
   const SOURCES = { clever: 'Clever', classlink: 'ClassLink', csv: 'your spreadsheet' };
   const SSO = { google: 'Google', microsoft: 'Microsoft', clever: 'Clever' };
   const CHECK = '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -97,9 +97,10 @@
   ];
   function notes() {
     const n = NOTES[S.step], el = $('notes');
+    const cut = n.why.search(/[.?!]"?\s/), tease = cut < 0 ? n.why : n.why.slice(0, cut + (n.why[cut + 1] === '"' ? 2 : 1)); // first sentence only
     el.classList.toggle('open', S.notesOpen);
     el.innerHTML = `<h3 class="wide">Why it works this way</h3>
-<button class="ntoggle" data-a="notes" data-k="notes" aria-expanded="${S.notesOpen}"><span>Karah's notes on this step</span>${CHEV}</button>
+<button class="ntoggle" data-a="notes" data-k="notes" aria-expanded="${S.notesOpen}"><span>Karah's notes on this step${S.notesOpen ? '' : `<small class="tease">${tease}</small>`}</span>${CHEV}</button>
 <div class="body"><p class="who">Karah's PM notes, step ${S.step + 1} of 5</p>
 <h4>The thinking</h4><p>${n.why}</p>
 <h4>What I'd measure</h4><p>${n.measure}</p>
@@ -209,7 +210,7 @@ ${S.titles.length ? `<details data-d="titles" ${T.titles ? 'open' : ''}><summary
     if (T.pending) return mapper();
     if (!S.people.length || T.swap) {
       const busy = T.sync || T.reading;
-      return `<h1 tabindex="-1">Add your staff</h1><p class="lead">Choose one way to add them. ${T.swap ? 'A new list replaces the one you have, including your fixes. <button class="link" data-a="noswap" data-k="swap">Keep my current list</button>' : 'You can switch later.'}</p>
+      return `<h1 tabindex="-1">Add staff</h1><p class="lead">Choose one way to add them. ${T.swap ? 'A new list replaces the one you have, including your fixes. <button class="link" data-a="noswap" data-k="swap">Keep my current list</button>' : 'You can switch later.'}</p>
 <div class="choices"><div class="choice"><h2 class="h3">Connect your roster</h2><p>Stays up to date on its own. New hires get access, and people who leave lose it.</p><div class="btns"><button class="btn ghost" data-a="src" data-v="clever" data-k="src-clever" ${busy ? 'disabled' : ''}>Connect Clever</button><button class="btn ghost" data-a="src" data-v="classlink" data-k="src-classlink" ${busy ? 'disabled' : ''}>Connect ClassLink</button></div></div>
 <div class="choice" id="drop"><h2 class="h3">Upload a spreadsheet</h2><p>A one-time list, as a CSV or Excel file. Upload a new one when your staff change.</p><label class="btn ghost"><input class="sr" type="file" id="file" data-k="file" accept=".csv,.tsv,.txt,.xlsx,.xls" ${busy ? 'disabled' : ''}>Choose a file</label></div></div>
 ${T.sync ? `<div class="fade" style="margin-top:16px"><p id="synclabel"><b>Starting</b></p><div class="sync"><i id="syncbar"></i></div></div>` : ''}
@@ -220,7 +221,7 @@ ${T.swap ? '' : `<div class="row">${BACK}</div>`}`;
     }
     const r = ready().length, hd = held().length, o = openIssues().length, t = S.tidy || {}, out = S.people.filter(p => p.excluded === 'out').length, np = S.people.length;
     const tidied = [t.repeats ? plural(t.repeats, 'repeated row') : '', t.multi ? plural(t.multi, 'person', 'people') + ' listed at more than one school' : ''].filter(Boolean);
-    return `<h1 tabindex="-1">Add your staff</h1>
+    return `<h1 tabindex="-1">Add staff</h1>
 <p class="lead" style="margin-bottom:12px">${plural(np, 'person', 'people')} from ${t.rows && t.rows !== np ? plural(t.rows, 'row') + ' in ' : ''}${esc(srcName())}.</p>
 <div class="summary"><span class="pill ok">${CHECK}${r} ready</span>${hd ? `<span class="pill fix">${hd} to fix</span>` : ''}${out ? `<span class="pill info">${out} left out</span>` : ''}</div>
 <p class="hint">${o ? 'Fix these now or later. Anyone still on the list waits for their invite.' : S.issues.length ? 'Everything is fixed.' : 'Nothing to fix.'}${tidied.length ? ' We already merged ' + tidied.join(' and ') + '.' : ''}${S.hasSchool ? '' : ' Your file has no school column, so we skipped schools.'}</p>
@@ -231,7 +232,7 @@ ${fixList()}${extras()}
   /* ---------- step 3: licenses ---------- */
   function vLicenses() {
     const a = assigned(), L = S.plan.licenses, over = a > L, hd = held().length;
-    return `<h1 tabindex="-1">Hand out licenses</h1><p class="lead">Choose roles, not names. New staff in these roles get a license automatically.</p>
+    return `<h1 tabindex="-1">Assign licenses</h1><p class="lead">Choose roles, not names. New staff in these roles get a license automatically.</p>
 <div class="seats ${over ? 'over' : ''}">${a} <span>of ${L} licenses assigned</span></div>
 <div class="seatbar ${over ? 'over' : ''}" aria-hidden="true"><i style="width:${Math.min(a / L * 100, 100)}%"></i></div>
 <p class="hint" style="margin-top:6px">${over ? `<b>${a - L} over your limit</b>` : `${L - a} left`}</p>
