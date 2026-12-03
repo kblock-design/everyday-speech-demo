@@ -27,7 +27,6 @@
   const fmt = (s, o) => date(s).toLocaleDateString('en-US', o);
   const long = s => fmt(s, { weekday: 'long', month: 'long', day: 'numeric' });
   const short = s => fmt(s, { month: 'short', day: 'numeric' }) + (date(s).getFullYear() !== new Date().getFullYear() ? ', ' + date(s).getFullYear() : '');
-  const daysTo = s => Math.round((date(s) - date(today())) / 864e5);
   const weekday = s => { const d = date(s).getDay(); return d === 6 ? addDays(s, 2) : d === 0 ? addDays(s, 1) : s; };
   const inviteDate = () => weekday(addDays(S.plan.first, -7));
   const canSchedule = () => inviteDate() > today();
@@ -112,10 +111,10 @@ ${n.first ? `<h4>Where I'd start</h4><p>${n.first}</p>` : ''}
 
   /* ---------- side navigation, app bar, concept strip ---------- */
   function rail() {
-    const o = held().length, d = daysTo(S.plan.first), n = stepsDone();
+    const o = held().length, n = stepsDone();
     // A check means finished. Step 2 keeps its number while people are still to fix; step 5 shows its check on the ready screen.
     const chk = i => done(i) && (i !== S.step || i === 4) && !(i === 1 && o);
-    $('rail').innerHTML = `<div class="meter"><span class="stepname">Step ${S.step + 1} of 5: ${STEPS[S.step]}</span><b>Ready for back-to-school</b><div class="bar" aria-hidden="true"><i style="width:${n * 20}%"></i></div>${n} of 5 steps done${S.live && o ? '<br>' + plural(o, 'person', 'people') + ' still to fix' : ''}<br>${d > 0 ? plural(d, 'day') + ' to the first day' : d === 0 ? 'School starts today' : 'School has started'}</div>` +
+    $('rail').innerHTML = `<div class="meter"><span class="stepname">Step ${S.step + 1} of 5: ${STEPS[S.step]}</span><b>Ready for back-to-school</b><div class="bar" aria-hidden="true"><i style="width:${n * 20}%"></i></div>${n} of 5 steps done${S.live && o ? '<br>' + plural(o, 'person', 'people') + ' still to fix' : ''}</div>` +
       STEPS.map((t, i) => `<button class="step ${i === S.step ? 'on' : ''} ${chk(i) ? 'done' : ''}" data-a="go" data-v="${i}" data-k="go${i}" ${canGo(i) ? '' : 'disabled'} ${i === S.step ? 'aria-current="step"' : ''} aria-label="Step ${i + 1}, ${t}${i === 1 && o ? ', ' + plural(o, 'person', 'people') + ' to fix' : chk(i) ? ', done' : ''}"><span class="dot" aria-hidden="true">${chk(i) ? CHECK : i + 1}</span><span class="t">${t}</span>${i === 1 && o && i !== S.step ? `<span class="badge" aria-hidden="true">${o}</span>` : ''}</button>`).join('');
     $('acct').innerHTML = `<span>${esc(S.plan.district)}</span><span class="who" aria-hidden="true">A</span><span class="sr">Signed in as the district admin</span>`;
   }
@@ -290,7 +289,7 @@ ${o ? `<li><span class="ic f">${WARN}</span><div>${plural(hd, 'person', 'people'
 <h2>What happens next</h2><p>Staff can sign in as soon as their invite arrives. Come back anytime to add staff or see who has signed in.</p>
 <div class="row"><button class="btn ghost" data-a="download" data-k="download">Download staff list</button><button class="link" data-a="copy" data-k="copy">Copy it instead</button><span class="hint" role="status">${esc(T.msg)}</span></div>
 ${T.csv ? `<label class="field" style="margin-top:12px">Copying was blocked. Select this text and copy it.<textarea readonly data-k="csvbox">${esc(T.csv)}</textarea></label>` : ''}
-${demo('The download is your real cleaned list: fixes, roles and who has a license.')}</div>`;
+${demo('The download is your real cleaned list. This same readiness data could also help Customer Success before a renewal call. I left that view out until I know how that team works.')}</div>`;
     }
     const can = canSchedule(), when = can ? S.when : 'now';
     const per = ROLES.filter(r => S.roles[r.id] && roleCount(r.id)).map(r => { const c = roleCount(r.id); return c + ' ' + (c === 1 ? r.one : r.label).toLowerCase(); });
@@ -308,7 +307,7 @@ ${radios('When to send invites', 'when', [['date', `<b>Schedule for ${fmt(invite
     S.max = Math.max(S.max, S.step);
     for (let j = 0; j < S.step; j++) if (!done(j)) { S.step = j; break; }
     save(); rail(); notes(); tools();
-    $('main').innerHTML = `${S.step === 0 && S.intro ? `<div class="demo intro"><span><b>Yellow is me, Karah, talking about the demo.</b> Everything else is what a district admin would see.</span><button class="link" data-a="intro" data-k="intro">Got it</button></div>` : ''}<div class="card ${o.head ? 'fade' : ''}">${VIEWS[S.step]()}</div>`;
+    $('main').innerHTML = `${S.step === 0 && S.intro ? `<div class="demo intro"><span><b>Yellow is me, Karah, talking about the demo.</b> Everything else is what a district admin would see. Short on time? <button class="link" data-a="quick" data-k="quick">Skip to step 2</button>, where a messy staff list becomes a short fix list.</span><button class="link" data-a="intro" data-k="intro">Got it</button></div>` : ''}<div class="card ${o.head ? 'fade' : ''}">${VIEWS[S.step]()}</div>`;
     document.title = (S.step === 4 && S.live ? 'You\'re ready' : STEPS[S.step]) + ' | District setup concept by Karah Block';
     if (o.head) { const h = $('main').querySelector('h1'); if (h) h.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); }
     else if (k) { const el = document.querySelector(`[data-k="${k}"]`); if (el && !el.disabled) el.focus({ preventScroll: true }); else if (act && act !== document.body) { const n = $('main').querySelector('.ghead[aria-expanded=true]') || $('main').querySelector('[data-k="next"]:not(:disabled)'); if (n) n.focus({ preventScroll: true }); } }
@@ -442,6 +441,7 @@ ${radios('When to send invites', 'when', [['date', `<b>Schedule for ${fmt(invite
     if (a === 'next') return canNext() && goTo(S.step + 1);
     if (a === 'back') return S.step > 0 && goTo(S.step - 1);
     if (a === 'intro') { S.intro = false; return render({ focus: 'next' }); }
+    if (a === 'quick') { S.intro = false; goTo(1); if (!S.people.length) sampleSync('clever'); return; }
     if (a === 'notes') S.notesOpen = !S.notesOpen;
     else if (a === 'src') return sampleSync(d.v);
     else if (a === 'swap') T.swap = true;
