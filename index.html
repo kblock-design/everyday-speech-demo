@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>District setup, from contract to classroom · a concept by Karah Block</title>
+<meta name="description" content="A working concept for district setup: add staff, fix roster problems in place, hand out licenses by role, test sign-in and send invites. Sample data. Not affiliated with Everyday Speech.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="District setup, from contract to classroom">
+<meta property="og:description" content="A working concept by Karah Block: a district admin adds staff, fixes roster problems in place, hands out licenses, tests sign-in and sends invites. Sample data. Not affiliated with Everyday Speech.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300409b'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to setup</a>
+<div class="concept">
+  <span><b>District setup, from contract to classroom</b> · a concept for Everyday Speech by Karah Block</span>
+  <span class="tools"><span>Sample district and data · not affiliated with Everyday Speech</span><span id="tools"></span></span>
+</div>
+<header class="appbar">
+  <span class="brand">District setup</span>
+  <span class="acct" id="acct"></span>
+</header>
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Setup steps"></nav>
+  <div class="content">
+    <main id="main" tabindex="-1"></main>
+    <aside class="notes" id="notes" aria-label="Product notes"></aside>
+    <p class="foot">Prototyped with Claude to think through the admin experience in the Senior PM posting. Everything here is my guess at the problem, meant to start a conversation. Nothing you type or upload leaves your browser. <a href="https://karahblock.com">karahblock.com</a></p>
+  </div>
+</div>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">This demo needs JavaScript turned on.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="roster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
