@@ -334,3 +334,6 @@ h2.h3{font-size:15px;margin:0}
 .x{flex:none;width:30px;height:30px;margin:-4px 0 0;border:0;border-radius:8px;background:none;color:var(--noteInk);cursor:pointer;display:grid;place-items:center;font-size:16px}
 .x:hover{background:rgba(90,71,0,.1)}
 @media (pointer:coarse){.x{width:44px;height:44px;margin:-8px -4px 0 0}}
+/* no entrance fades: content must never depend on an animation running to be visible
+   (a background or throttled tab pauses animations and would show a blank screen) */
+.fade,.cheer::before,.cheer::after{animation:none;opacity:1}
