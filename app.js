@@ -307,7 +307,8 @@ ${radios('When to send invites', 'when', [['date', `<b>Schedule for ${fmt(invite
     S.max = Math.max(S.max, S.step);
     for (let j = 0; j < S.step; j++) if (!done(j)) { S.step = j; break; }
     save(); rail(); notes(); tools();
-    $('main').innerHTML = `${S.step === 0 && S.intro ? `<div class="demo intro"><span><b>Yellow is me, Karah, talking about the demo.</b> Everything else is what a district admin would see. Short on time? <button class="link" data-a="quick" data-k="quick">Skip to step 2</button>, where a messy staff list becomes a short fix list.</span><button class="link" data-a="intro" data-k="intro">Got it</button></div>` : ''}<div class="card ${o.head ? 'fade' : ''}">${VIEWS[S.step]()}</div>`;
+    $('intro').innerHTML = S.step === 0 && S.intro ? `<div class="demo intro"><span><b>Yellow is me, Karah, talking about the demo.</b> Everything else is what a district admin would see. Short on time? <button class="link" data-a="quick" data-k="quick">Skip to step 2</button>, where a messy staff list becomes a short fix list.</span><button class="link" data-a="intro" data-k="intro">Got it</button></div>` : '';
+    $('main').innerHTML = `<div class="card ${o.head ? 'fade' : ''}">${VIEWS[S.step]()}</div>`;
     document.title = (S.step === 4 && S.live ? 'You\'re ready' : STEPS[S.step]) + ' | District setup concept by Karah Block';
     if (o.head) { const h = $('main').querySelector('h1'); if (h) h.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); }
     else if (k) { const el = document.querySelector(`[data-k="${k}"]`); if (el && !el.disabled) el.focus({ preventScroll: true }); else if (act && act !== document.body) { const n = $('main').querySelector('.ghead[aria-expanded=true]') || $('main').querySelector('[data-k="next"]:not(:disabled)'); if (n) n.focus({ preventScroll: true }); } }

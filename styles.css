@@ -307,3 +307,21 @@ h2.h3{font-size:15px;margin:0}
 /* collapsed notes bar shows the first line of the thinking, so it is seen without a tap */
 .notes .ntoggle{padding:8px 0}
 .notes .ntoggle .tease{display:block;font:400 13px/1.4 "Work Sans",sans-serif;color:var(--text);margin-top:1px;text-wrap:pretty}
+/* action row: Back on the left, the way forward always in the same spot on the right */
+.card>.row:last-child{justify-content:flex-end}
+.card>.row:last-child [data-a=back]{margin-right:auto;order:0}
+.card>.row:last-child .hint{order:1;text-align:right}
+.card>.row:last-child .btn:not([data-a=back]){order:2}
+.card>.row:last-child .confirm{order:2;flex:1 1 100%}
+
+/* the yellow intro sits above everything else in the content area, including the notes bar */
+.content{grid-template-rows:auto auto 1fr}
+#intro{grid-column:1}
+#intro:empty{display:none}
+#intro .demo.intro{margin:0}
+#main,.foot{grid-column:1;grid-row:auto}
+.notes{grid-column:2;grid-row:1 / span 3}
+@media(max-width:1180px){
+ .content{display:flex;flex-direction:column;align-items:stretch}
+ #intro{order:0}.notes{order:1}#main{order:2}.foot{order:3}
+}
